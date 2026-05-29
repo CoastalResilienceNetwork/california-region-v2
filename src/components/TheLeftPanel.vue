@@ -1,27 +1,25 @@
 <template>
-  <div>
-    <div id="panel-title">
-      <div style="font-size: large">Panel Title</div>
-      <div class="q-mx-sm">
-        <IconButton
-          v-if="!ms.leftPanelInfo"
-          type="info"
-          method="show-info"
-          @show-info="ms.leftPanelInfo = true"
-        />
-        <IconButton
-          v-if="ms.leftPanelInfo"
-          type="close"
-          method="hide-info"
-          @hide-info="ms.leftPanelInfo = false"
-        />
-      </div>
+  <div class="left-panel-content">
+    <div class="panel-title" v-if="ms.tab == 'start'">
+      <GetStarted></GetStarted>
     </div>
-    <div class="q-ma-sm" v-if="ms.leftPanelInfo">
-      Panel info text Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-      Accusantium, sit numquam obcaecati sequi iste ex molestias laboriosam
-      repellat sunt ratione eum. Suscipit, excepturi amet! Maiores qui aperiam
-      quo ratione? Nostrum?
+    <div class="panel-title" v-if="ms.tab == 'floodSLR'">
+      <FloodSLR></FloodSLR>
+    </div>
+    <div class="panel-title" v-if="ms.tab == 'enba'">
+      <Enba></Enba>
+    </div>
+    <div class="panel-title" v-if="ms.tab == 'disadvantagedComm'">
+      <DisadvantagedComm></DisadvantagedComm>
+    </div>
+    <div class="panel-title" v-if="ms.tab == 'naturalInfrastructure'">
+      <NaturalInfrastructure></NaturalInfrastructure>
+    </div>
+    <div class="panel-title" v-if="ms.tab == 'communityPlanning'">
+      <CommunityPlanning></CommunityPlanning>
+    </div>
+    <div class="panel-title" v-if="ms.tab == 'regionalPlanning'">
+      <RegionalPlanning></RegionalPlanning>
     </div>
   </div>
 </template>
@@ -30,12 +28,31 @@
 import { useMapStore } from '../store/index';
 import IconButton from './UI/IconButton.vue';
 import Tooltip from './UI/Tooltip.vue';
+import GetStarted from './PanelTabs/GetStarted.vue';
+import FloodSLR from './PanelTabs/FloodSLR.vue';
+import Enba from './PanelTabs/Enba.vue';
+import DisadvantagedComm from './PanelTabs/DisadvantagedComm.vue';
+import NaturalInfrastructure from './PanelTabs/NaturalInfrastructure.vue';
+import CommunityPlanning from './PanelTabs/CommunityPlanning.vue';
+import RegionalPlanning from './PanelTabs/RegionalPlanning.vue';
 
 const ms = useMapStore();
 </script>
 
 <style scoped>
-#panel-title {
+.left-panel-content {
+  width: 100%;
+  height: 100%;
   display: flex;
+  min-height: 0;
+}
+
+.panel-title {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 </style>
